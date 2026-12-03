@@ -1,0 +1,738 @@
+{
+  "manifest_version": 1,
+  "type": "ai",
+  "name": "DeepSeek",
+  "description": {
+    "en": "Run the Gladys assistant on DeepSeek V4: low-cost models and web search, with your API key.",
+    "fr": "L’assistant Gladys sur DeepSeek V4 : modèles peu chers et recherche web, avec votre clé d’API.",
+    "de": "Der Gladys-Assistent auf DeepSeek V4: günstige Modelle und Websuche, mit deinem API-Schlüssel.",
+    "es": "El asistente de Gladys en DeepSeek V4: modelos económicos y búsqueda web, con su clave de API."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-deepseek:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["assistants"],
+  "keywords": [
+    "open-weight",
+    "llm",
+    "chatbot",
+    "v4",
+    "flash",
+    "reasoning",
+    "web-search",
+    "low-cost",
+    "ia",
+    "ki"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-deepseek/main/cover.jpg",
+  "transports": ["cloud"],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
+      "description": {
+        "en": "DeepSeek runs its own V4 models at a very low price. Create an account and a key on platform.deepseek.com, top up the balance (prepaid), paste the key below, then select this integration in Settings, Artificial Intelligence. DeepSeek, a company based in China, then receives every chat message, the history, the state of the devices the assistant reads and the chat images; its privacy policy says the data is stored in the People’s Republic of China and may be used to improve its models.",
+        "fr": "DeepSeek fait tourner ses propres modèles V4 à très bas prix. Créez un compte et une clé sur platform.deepseek.com, approvisionnez le solde (prépayé), collez la clé ci-dessous, puis choisissez cette intégration dans Paramètres, Intelligence artificielle. DeepSeek, société basée en Chine, reçoit alors chaque message du chat, l’historique, l’état des appareils que l’assistant consulte et les images du chat ; sa politique de confidentialité indique que les données sont stockées en République populaire de Chine et peuvent servir à améliorer ses modèles.",
+        "de": "DeepSeek betreibt seine eigenen V4-Modelle zu einem sehr niedrigen Preis. Erstelle ein Konto und einen Schlüssel auf platform.deepseek.com, lade das Guthaben auf (Prepaid), füge den Schlüssel unten ein und wähle diese Integration dann unter Einstellungen, Künstliche Intelligenz. DeepSeek, ein Unternehmen mit Sitz in China, erhält dann jede Chat-Nachricht, den Verlauf, den Zustand der Geräte, die der Assistent liest, und die Bilder des Chats; laut seiner Datenschutzerklärung werden die Daten in der Volksrepublik China gespeichert und können zur Verbesserung seiner Modelle dienen.",
+        "es": "DeepSeek ejecuta sus propios modelos V4 a un precio muy bajo. Cree una cuenta y una clave en platform.deepseek.com, recargue el saldo (prepago), pegue la clave abajo y luego elija esta integración en Ajustes, Inteligencia artificial. DeepSeek, empresa con sede en China, recibe entonces cada mensaje del chat, el historial, el estado de los dispositivos que consulta el asistente y las imágenes del chat; su política de privacidad indica que los datos se almacenan en la República Popular China y pueden servir para mejorar sus modelos."
+      },
+      "links": [
+        {
+          "url": "https://platform.deepseek.com/api_keys",
+          "label": {
+            "en": "DeepSeek API keys",
+            "fr": "Clés d’API DeepSeek",
+            "de": "DeepSeek-API-Schlüssel",
+            "es": "Claves de API de DeepSeek"
+          }
+        },
+        {
+          "url": "https://api-docs.deepseek.com/quick_start/pricing",
+          "label": {
+            "en": "The models and their prices",
+            "fr": "Les modèles et leurs prix",
+            "de": "Die Modelle und ihre Preise",
+            "es": "Los modelos y sus precios"
+          }
+        },
+        {
+          "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+          "label": {
+            "en": "DeepSeek privacy policy",
+            "fr": "Politique de confidentialité de DeepSeek",
+            "de": "Datenschutzerklärung von DeepSeek",
+            "es": "Política de privacidad de DeepSeek"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-deepseek/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pricing_info",
+      "type": "section",
+      "label": {
+        "en": "Prices and balance",
+        "fr": "Prix et solde",
+        "de": "Preise und Guthaben",
+        "es": "Precios y saldo"
+      },
+      "description": {
+        "en": "DeepSeek is prepaid: each answer is taken from the balance, and the assistant stops when it is spent (top-ups on platform.deepseek.com/top_up). V4.1 Flash costs 0.30 dollar per million input tokens and 1.20 per million output tokens, fifty times less for input already in the context cache; V4 Pro costs three to four times more. Outside 01:00–04:00 and 06:00–10:00 UTC on weekdays, everything is half price. A household spends a few cents a day.",
+        "fr": "DeepSeek est prépayé : chaque réponse est prise sur le solde, et l’assistant s’arrête quand il est épuisé (recharges sur platform.deepseek.com/top_up). V4.1 Flash coûte 0,30 dollar par million de jetons en entrée et 1,20 par million en sortie, cinquante fois moins pour l’entrée déjà dans le cache de contexte ; V4 Pro coûte trois à quatre fois plus. En dehors de 01:00–04:00 et 06:00–10:00 UTC en semaine, tout est à moitié prix. Un foyer dépense quelques centimes par jour.",
+        "de": "DeepSeek ist Prepaid: Jede Antwort wird vom Guthaben abgezogen, und der Assistent stoppt, wenn es aufgebraucht ist (Aufladen auf platform.deepseek.com/top_up). V4.1 Flash kostet 0,30 Dollar pro Million Eingabe-Tokens und 1,20 pro Million Ausgabe-Tokens, fünfzigmal weniger für Eingaben, die schon im Kontext-Cache liegen; V4 Pro kostet drei- bis viermal so viel. Außerhalb von 01:00–04:00 und 06:00–10:00 UTC an Werktagen kostet alles die Hälfte. Ein Haushalt gibt ein paar Cent pro Tag aus.",
+        "es": "DeepSeek es prepago: cada respuesta se descuenta del saldo y el asistente se detiene cuando se agota (recargas en platform.deepseek.com/top_up). V4.1 Flash cuesta 0,30 dólares por millón de tokens de entrada y 1,20 por millón de salida, cincuenta veces menos para la entrada que ya está en la caché de contexto; V4 Pro cuesta de tres a cuatro veces más. Fuera de 01:00–04:00 y 06:00–10:00 UTC entre semana, todo cuesta la mitad. Un hogar gasta unos céntimos al día."
+      }
+    },
+    {
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "DeepSeek API key",
+        "fr": "Clé d’API DeepSeek",
+        "de": "DeepSeek-API-Schlüssel",
+        "es": "Clave de API de DeepSeek"
+      },
+      "description": {
+        "en": "Created on platform.deepseek.com/api_keys (it starts with sk-). It stays in Gladys and is never shown again nor logged.",
+        "fr": "Créée sur platform.deepseek.com/api_keys (elle commence par sk-). Elle reste dans Gladys, n’est plus jamais affichée ni journalisée.",
+        "de": "Erstellt auf platform.deepseek.com/api_keys (er beginnt mit sk-). Er bleibt in Gladys und wird nie wieder angezeigt oder protokolliert.",
+        "es": "Creada en platform.deepseek.com/api_keys (empieza por sk-). Se queda en Gladys y nunca se vuelve a mostrar ni se registra."
+      },
+      "required": true
+    },
+    {
+      "key": "model",
+      "type": "select",
+      "label": {
+        "en": "Chat model",
+        "fr": "Modèle du chat",
+        "de": "Chat-Modell",
+        "es": "Modelo del chat"
+      },
+      "description": {
+        "en": "Answers the chat, creates the scenes and writes the weekly digest. V4.1 Flash is fast, cheap and reads the images of the chat; V4 Pro is the larger model, three to four times the price, and reads no images.",
+        "fr": "Répond au chat, crée les scènes et rédige le résumé hebdomadaire. V4.1 Flash est rapide, peu cher et lit les images du chat ; V4 Pro est le grand modèle, trois à quatre fois plus cher, et ne lit pas les images.",
+        "de": "Beantwortet den Chat, erstellt die Szenen und schreibt den Wochenrückblick. V4.1 Flash ist schnell, günstig und liest die Bilder des Chats; V4 Pro ist das größere Modell, drei- bis viermal so teuer, und liest keine Bilder.",
+        "es": "Responde al chat, crea las escenas y redacta el resumen semanal. V4.1 Flash es rápido, económico y lee las imágenes del chat; V4 Pro es el modelo grande, de tres a cuatro veces más caro, y no lee imágenes."
+      },
+      "required": true,
+      "default": "deepseek-flash",
+      "options": [
+        {
+          "value": "deepseek-flash",
+          "label": {
+            "en": "DeepSeek V4.1 Flash (recommended)",
+            "fr": "DeepSeek V4.1 Flash (recommandé)",
+            "de": "DeepSeek V4.1 Flash (empfohlen)",
+            "es": "DeepSeek V4.1 Flash (recomendado)"
+          }
+        },
+        {
+          "value": "deepseek-v4-pro",
+          "label": {
+            "en": "DeepSeek V4 Pro",
+            "fr": "DeepSeek V4 Pro",
+            "de": "DeepSeek V4 Pro",
+            "es": "DeepSeek V4 Pro"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other model (id below)",
+            "fr": "Autre modèle (identifiant ci-dessous)",
+            "de": "Anderes Modell (ID unten)",
+            "es": "Otro modelo (identificador abajo)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fast_model",
+      "type": "select",
+      "label": {
+        "en": "Router model",
+        "fr": "Modèle du routeur",
+        "de": "Router-Modell",
+        "es": "Modelo del enrutador"
+      },
+      "description": {
+        "en": "Sorts every chat message before the answer, always without thinking, and must reply within 20 seconds: V4.1 Flash is the right choice.",
+        "fr": "Trie chaque message du chat avant la réponse, toujours sans réflexion, et doit répondre en moins de 20 secondes : V4.1 Flash est le bon choix.",
+        "de": "Sortiert jede Chat-Nachricht vor der Antwort, immer ohne Nachdenken, und muss innerhalb von 20 Sekunden antworten: V4.1 Flash ist die richtige Wahl.",
+        "es": "Clasifica cada mensaje del chat antes de la respuesta, siempre sin razonamiento, y debe responder en menos de 20 segundos: V4.1 Flash es la opción adecuada."
+      },
+      "required": true,
+      "default": "deepseek-flash",
+      "options": [
+        {
+          "value": "deepseek-flash",
+          "label": {
+            "en": "DeepSeek V4.1 Flash (recommended)",
+            "fr": "DeepSeek V4.1 Flash (recommandé)",
+            "de": "DeepSeek V4.1 Flash (empfohlen)",
+            "es": "DeepSeek V4.1 Flash (recomendado)"
+          }
+        },
+        {
+          "value": "deepseek-v4-pro",
+          "label": {
+            "en": "DeepSeek V4 Pro",
+            "fr": "DeepSeek V4 Pro",
+            "de": "DeepSeek V4 Pro",
+            "es": "DeepSeek V4 Pro"
+          }
+        },
+        {
+          "value": "custom",
+          "label": {
+            "en": "Other model (id below)",
+            "fr": "Autre modèle (identifiant ci-dessous)",
+            "de": "Anderes Modell (ID unten)",
+            "es": "Otro modelo (identificador abajo)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "custom_model",
+      "type": "string",
+      "label": {
+        "en": "Other model id",
+        "fr": "Identifiant de l’autre modèle",
+        "de": "ID des anderen Modells",
+        "es": "Identificador del otro modelo"
+      },
+      "description": {
+        "en": "Only for “Other model”: the exact id from the DeepSeek docs (Models & Pricing), such as a newer model. Its cost is then not estimated.",
+        "fr": "Seulement pour « Autre modèle » : l’identifiant exact pris dans la doc de DeepSeek (Models & Pricing), par exemple un modèle plus récent. Son coût n’est alors pas estimé.",
+        "de": "Nur für „Anderes Modell“: die genaue ID aus der DeepSeek-Dokumentation (Models & Pricing), etwa ein neueres Modell. Seine Kosten werden dann nicht geschätzt.",
+        "es": "Solo para «Otro modelo»: el identificador exacto de la documentación de DeepSeek (Models & Pricing), por ejemplo un modelo más reciente. Su coste no se estima entonces."
+      },
+      "placeholder": {
+        "en": "deepseek-flash",
+        "fr": "deepseek-flash",
+        "de": "deepseek-flash",
+        "es": "deepseek-flash"
+      },
+      "required": false
+    },
+    {
+      "key": "reasoning",
+      "type": "select",
+      "label": {
+        "en": "Reasoning of the chat model",
+        "fr": "Réflexion du modèle du chat",
+        "de": "Nachdenken des Chat-Modells",
+        "es": "Razonamiento del modelo del chat"
+      },
+      "description": {
+        "en": "The thinking mode gives better scenes but slower answers that use more tokens. The router never thinks.",
+        "fr": "Le mode réflexion donne de meilleures scènes mais des réponses plus lentes qui consomment plus de jetons. Le routeur ne réfléchit jamais.",
+        "de": "Der Denkmodus ergibt bessere Szenen, aber langsamere Antworten, die mehr Tokens verbrauchen. Der Router denkt nie nach.",
+        "es": "El modo de razonamiento da mejores escenas pero respuestas más lentas que consumen más tokens. El enrutador nunca razona."
+      },
+      "required": true,
+      "default": "low",
+      "options": [
+        {
+          "value": "none",
+          "label": {
+            "en": "Off",
+            "fr": "Désactivée",
+            "de": "Aus",
+            "es": "Desactivado"
+          }
+        },
+        {
+          "value": "low",
+          "label": {
+            "en": "Low (recommended)",
+            "fr": "Faible (recommandé)",
+            "de": "Niedrig (empfohlen)",
+            "es": "Bajo (recomendado)"
+          }
+        },
+        {
+          "value": "high",
+          "label": {
+            "en": "High",
+            "fr": "Élevée",
+            "de": "Hoch",
+            "es": "Alto"
+          }
+        },
+        {
+          "value": "max",
+          "label": {
+            "en": "Maximum",
+            "fr": "Maximale",
+            "de": "Maximal",
+            "es": "Máximo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "max_tokens",
+      "type": "number",
+      "label": {
+        "en": "Maximum answer length (tokens)",
+        "fr": "Longueur maximale d’une réponse (jetons)",
+        "de": "Maximale Antwortlänge (Tokens)",
+        "es": "Longitud máxima de una respuesta (tokens)"
+      },
+      "description": {
+        "en": "The reasoning counts in it too. Raise it if the logs say an answer hit max_tokens.",
+        "fr": "La réflexion compte aussi dedans. Augmentez-la si les journaux indiquent qu’une réponse a atteint max_tokens.",
+        "de": "Das Nachdenken zählt auch dazu. Erhöhe den Wert, wenn die Protokolle melden, dass eine Antwort max_tokens erreicht hat.",
+        "es": "El razonamiento también cuenta. Auméntela si los registros indican que una respuesta alcanzó max_tokens."
+      },
+      "required": false,
+      "default": 8192,
+      "min": 1024,
+      "max": 65536
+    },
+    {
+      "key": "low_balance",
+      "type": "number",
+      "label": {
+        "en": "Low balance alert",
+        "fr": "Alerte de solde bas",
+        "de": "Warnung bei niedrigem Guthaben",
+        "es": "Alerta de saldo bajo"
+      },
+      "description": {
+        "en": "The “balance is running low” scene trigger fires when the balance falls below this amount, in the currency of the account (0 turns it off).",
+        "fr": "Le déclencheur de scène « le solde baisse » se déclenche quand le solde passe sous ce montant, dans la devise du compte (0 le désactive).",
+        "de": "Der Szenenauslöser „Guthaben wird knapp“ löst aus, wenn das Guthaben unter diesen Betrag fällt, in der Währung des Kontos (0 schaltet ihn ab).",
+        "es": "El disparador de escena «el saldo se agota» se activa cuando el saldo baja de este importe, en la moneda de la cuenta (0 lo desactiva)."
+      },
+      "required": false,
+      "default": 1,
+      "min": 0,
+      "max": 1000
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Asks each chosen model for a one-word answer, shows its time and the balance of the account.",
+        "fr": "Demande une réponse d’un mot à chaque modèle choisi, affiche son temps et le solde du compte.",
+        "de": "Bittet jedes gewählte Modell um eine Antwort aus einem Wort und zeigt seine Zeit und das Guthaben des Kontos an.",
+        "es": "Pide una respuesta de una palabra a cada modelo elegido y muestra su tiempo y el saldo de la cuenta."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "usage",
+      "icon": "cpu",
+      "label": {
+        "en": "DeepSeek usage",
+        "fr": "Conso DeepSeek",
+        "de": "DeepSeek-Verbrauch",
+        "es": "Consumo DeepSeek"
+      },
+      "description": {
+        "en": "Account balance, estimated cost of the day and month, requests, tokens per day, last error.",
+        "fr": "Solde, coût estimé du jour et du mois, requêtes, jetons par jour, dernière erreur.",
+        "de": "Guthaben, geschätzte Kosten von Tag und Monat, Anfragen, Tokens pro Tag, letzter Fehler.",
+        "es": "Saldo, coste estimado del día y del mes, solicitudes, tokens por día, último error."
+      }
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "error",
+      "label": {
+        "en": "DeepSeek: the assistant fails",
+        "fr": "DeepSeek : l’assistant est en erreur",
+        "de": "DeepSeek: Der Assistent hat einen Fehler",
+        "es": "DeepSeek: el asistente falla"
+      },
+      "description": {
+        "en": "DeepSeek stopped answering: key refused, balance spent, service busy, model unavailable, API unreachable. Once per failure, not for every message.",
+        "fr": "DeepSeek ne répond plus : clé refusée, solde épuisé, service saturé, modèle indisponible, API injoignable. Une fois par panne, pas à chaque message.",
+        "de": "DeepSeek antwortet nicht mehr: Schlüssel abgelehnt, Guthaben aufgebraucht, Dienst ausgelastet, Modell nicht verfügbar, API nicht erreichbar. Einmal pro Ausfall, nicht bei jeder Nachricht.",
+        "es": "DeepSeek dejó de responder: clave rechazada, saldo agotado, servicio saturado, modelo no disponible, API inaccesible. Una vez por fallo, no en cada mensaje."
+      },
+      "fields": [
+        {
+          "key": "kind",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Only for",
+            "fr": "Seulement pour",
+            "de": "Nur bei",
+            "es": "Solo para"
+          },
+          "description": {
+            "en": "Leave empty for any failure.",
+            "fr": "Laissez vide pour toute panne.",
+            "de": "Leer lassen für jeden Ausfall.",
+            "es": "Déjelo vacío para cualquier fallo."
+          },
+          "options": [
+            {
+              "value": "auth",
+              "label": {
+                "en": "Key refused",
+                "fr": "Clé refusée",
+                "de": "Schlüssel abgelehnt",
+                "es": "Clave rechazada"
+              }
+            },
+            {
+              "value": "balance",
+              "label": {
+                "en": "Balance spent",
+                "fr": "Solde épuisé",
+                "de": "Guthaben aufgebraucht",
+                "es": "Saldo agotado"
+              }
+            },
+            {
+              "value": "rate_limit",
+              "label": {
+                "en": "Service busy",
+                "fr": "Service saturé",
+                "de": "Dienst ausgelastet",
+                "es": "Servicio saturado"
+              }
+            },
+            {
+              "value": "model",
+              "label": {
+                "en": "Model unavailable",
+                "fr": "Modèle indisponible",
+                "de": "Modell nicht verfügbar",
+                "es": "Modelo no disponible"
+              }
+            },
+            {
+              "value": "unreachable",
+              "label": {
+                "en": "API unreachable",
+                "fr": "API injoignable",
+                "de": "API nicht erreichbar",
+                "es": "API inaccesible"
+              }
+            },
+            {
+              "value": "timeout",
+              "label": {
+                "en": "Too slow",
+                "fr": "Trop lent",
+                "de": "Zu langsam",
+                "es": "Demasiado lento"
+              }
+            },
+            {
+              "value": "server",
+              "label": {
+                "en": "DeepSeek error",
+                "fr": "Erreur de DeepSeek",
+                "de": "DeepSeek-Fehler",
+                "es": "Error de DeepSeek"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Kind of failure",
+            "fr": "Type de panne",
+            "de": "Art des Ausfalls",
+            "es": "Tipo de fallo"
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Error message",
+            "fr": "Message d’erreur",
+            "de": "Fehlermeldung",
+            "es": "Mensaje de error"
+          }
+        },
+        {
+          "key": "use",
+          "type": "string",
+          "label": {
+            "en": "Request (chat, router, digest, web)",
+            "fr": "Requête (chat, router, digest, web)",
+            "de": "Anfrage (chat, router, digest, web)",
+            "es": "Solicitud (chat, router, digest, web)"
+          }
+        },
+        {
+          "key": "model",
+          "type": "string",
+          "label": {
+            "en": "Model",
+            "fr": "Modèle",
+            "de": "Modell",
+            "es": "Modelo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "recovered",
+      "label": {
+        "en": "DeepSeek: the assistant answers again",
+        "fr": "DeepSeek : l’assistant répond de nouveau",
+        "de": "DeepSeek: Der Assistent antwortet wieder",
+        "es": "DeepSeek: el asistente vuelve a responder"
+      },
+      "description": {
+        "en": "The first answer after a failure.",
+        "fr": "La première réponse après une panne.",
+        "de": "Die erste Antwort nach einem Ausfall.",
+        "es": "La primera respuesta tras un fallo."
+      },
+      "variables": [
+        {
+          "key": "down_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes of failure",
+            "fr": "Minutes de panne",
+            "de": "Minuten des Ausfalls",
+            "es": "Minutos de fallo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "low_balance",
+      "label": {
+        "en": "DeepSeek: the balance is running low",
+        "fr": "DeepSeek : le solde baisse",
+        "de": "DeepSeek: Das Guthaben wird knapp",
+        "es": "DeepSeek: el saldo se agota"
+      },
+      "description": {
+        "en": "The balance of the account fell below the alert amount of the configuration. Once, then again only after a top-up.",
+        "fr": "Le solde du compte est passé sous le montant d’alerte de la configuration. Une fois, puis de nouveau seulement après une recharge.",
+        "de": "Das Guthaben des Kontos ist unter den Warnbetrag der Konfiguration gefallen. Einmal, danach erst wieder nach einer Aufladung.",
+        "es": "El saldo de la cuenta bajó del importe de alerta de la configuración. Una vez, y de nuevo solo después de una recarga."
+      },
+      "variables": [
+        {
+          "key": "balance",
+          "type": "number",
+          "label": {
+            "en": "Balance",
+            "fr": "Solde",
+            "de": "Guthaben",
+            "es": "Saldo"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "label": {
+            "en": "Currency (USD, CNY)",
+            "fr": "Devise (USD, CNY)",
+            "de": "Währung (USD, CNY)",
+            "es": "Moneda (USD, CNY)"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Alert amount",
+            "fr": "Montant d’alerte",
+            "de": "Warnbetrag",
+            "es": "Importe de alerta"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "web_search",
+      "timeout_seconds": 110,
+      "label": {
+        "en": "DeepSeek: ask with web search",
+        "fr": "DeepSeek : demander avec recherche web",
+        "de": "DeepSeek: mit Websuche fragen",
+        "es": "DeepSeek: preguntar con búsqueda web"
+      },
+      "description": {
+        "en": "DeepSeek searches the web and answers briefly: news, traffic, an event. The search is free, the pages read count as tokens. Use the answer in a message or a spoken notification.",
+        "fr": "DeepSeek cherche sur le web et répond brièvement : actualités, trafic, un événement. La recherche est gratuite, les pages lues comptent en jetons. Utilisez la réponse dans un message ou une annonce vocale.",
+        "de": "DeepSeek sucht im Web und antwortet kurz: Nachrichten, Verkehr, ein Ereignis. Die Suche ist kostenlos, die gelesenen Seiten zählen als Tokens. Nutze die Antwort in einer Nachricht oder einer Sprachansage.",
+        "es": "DeepSeek busca en la web y responde brevemente: noticias, tráfico, un evento. La búsqueda es gratuita, las páginas leídas cuentan como tokens. Use la respuesta en un mensaje o un aviso de voz."
+      },
+      "fields": [
+        {
+          "key": "question",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Question",
+            "fr": "Question",
+            "de": "Frage",
+            "es": "Pregunta"
+          },
+          "description": {
+            "en": "Scene variables are allowed.",
+            "fr": "Les variables de scène sont acceptées.",
+            "de": "Szenenvariablen sind erlaubt.",
+            "es": "Se admiten variables de escena."
+          },
+          "placeholder": {
+            "en": "What are the main news today in France?",
+            "fr": "Quelles sont les principales actualités du jour en France ?",
+            "de": "Was sind heute die wichtigsten Nachrichten in Deutschland?",
+            "es": "¿Cuáles son las principales noticias de hoy en España?"
+          }
+        },
+        {
+          "key": "instructions",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Extra instructions",
+            "fr": "Consignes en plus",
+            "de": "Zusätzliche Anweisungen",
+            "es": "Instrucciones adicionales"
+          },
+          "description": {
+            "en": "How to answer: length, tone, what to leave out.",
+            "fr": "Comment répondre : longueur, ton, ce qu’il faut laisser de côté.",
+            "de": "Wie geantwortet werden soll: Länge, Ton, was wegbleiben soll.",
+            "es": "Cómo responder: extensión, tono, qué omitir."
+          },
+          "placeholder": {
+            "en": "Three short sentences, no sport.",
+            "fr": "Trois phrases courtes, pas de sport.",
+            "de": "Drei kurze Sätze, kein Sport.",
+            "es": "Tres frases cortas, sin deportes."
+          }
+        },
+        {
+          "key": "deep",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "label": {
+            "en": "Deep search",
+            "fr": "Recherche approfondie",
+            "de": "Gründliche Suche",
+            "es": "Búsqueda profunda"
+          },
+          "description": {
+            "en": "The model thinks, searches several times and opens pages to check: better for a complex question, slower (up to a minute or more) and more tokens.",
+            "fr": "Le modèle réfléchit, cherche plusieurs fois et ouvre des pages pour vérifier : mieux pour une question complexe, plus lent (jusqu’à une minute ou plus) et plus de jetons.",
+            "de": "Das Modell denkt nach, sucht mehrmals und öffnet Seiten zur Prüfung: besser für eine komplexe Frage, langsamer (bis zu einer Minute oder mehr) und mehr Tokens.",
+            "es": "El modelo razona, busca varias veces y abre páginas para comprobar: mejor para una pregunta compleja, más lento (hasta un minuto o más) y más tokens."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "answer",
+          "type": "string",
+          "label": {
+            "en": "Answer",
+            "fr": "Réponse",
+            "de": "Antwort",
+            "es": "Respuesta"
+          }
+        },
+        {
+          "key": "sources",
+          "type": "string",
+          "label": {
+            "en": "Sources (one per line)",
+            "fr": "Sources (une par ligne)",
+            "de": "Quellen (eine pro Zeile)",
+            "es": "Fuentes (una por línea)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_balance",
+      "timeout_seconds": 20,
+      "label": {
+        "en": "DeepSeek: read the balance",
+        "fr": "DeepSeek : lire le solde",
+        "de": "DeepSeek: Guthaben abrufen",
+        "es": "DeepSeek: leer el saldo"
+      },
+      "description": {
+        "en": "Reads the balance of the DeepSeek account, for a weekly message for example. Free.",
+        "fr": "Lit le solde du compte DeepSeek, pour un message hebdomadaire par exemple. Gratuit.",
+        "de": "Liest das Guthaben des DeepSeek-Kontos, etwa für eine wöchentliche Nachricht. Kostenlos.",
+        "es": "Lee el saldo de la cuenta de DeepSeek, por ejemplo para un mensaje semanal. Gratuito."
+      },
+      "outputs": [
+        {
+          "key": "balance",
+          "type": "number",
+          "label": {
+            "en": "Balance",
+            "fr": "Solde",
+            "de": "Guthaben",
+            "es": "Saldo"
+          }
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "label": {
+            "en": "Currency (USD, CNY)",
+            "fr": "Devise (USD, CNY)",
+            "de": "Währung (USD, CNY)",
+            "es": "Moneda (USD, CNY)"
+          }
+        },
+        {
+          "key": "available",
+          "type": "boolean",
+          "label": {
+            "en": "Enough to answer",
+            "fr": "Suffisant pour répondre",
+            "de": "Reicht zum Antworten",
+            "es": "Suficiente para responder"
+          }
+        }
+      ]
+    }
+  ]
+}
